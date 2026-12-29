@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standalone Items 15–28 · CCAR-P Practice Mock</title>
+<style>
+:root{--ink:#1a2030;--mut:#5b6478;--line:#e3e7ef;--card:#fff;--bg:#f4f6fa;--ok:#0c7a43;--okbg:#e6f6ec;--no:#b3261e;--nobg:#fbeae9;--pick:#1f5eff;--pickbg:#eaf0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:56px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px}
+header{padding:26px 0 10px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:15px}
+.scorebar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.load{font-size:12px;color:var(--mut);font-weight:700}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}
+.stem{font-size:16px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:#fbfcfe;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin:8px 0;font-size:15px;cursor:pointer;transition:.12s;font-family:inherit;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:#b9c4d8}
+.opt .L{font-weight:700;margin-right:6px}
+.opt.picked{border-color:var(--pick);background:var(--pickbg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt:disabled{cursor:default;opacity:.96}
+.check{margin-top:10px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.check:disabled{background:#aab3c5;cursor:not-allowed}
+.verdict{margin-top:10px;font-size:14px;font-weight:700;display:none}
+.verdict.ok{color:var(--ok);display:block}.verdict.no{color:var(--no);display:block}
+.kfrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.kf-btn{background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.12s}
+.kf-btn:not(:disabled):hover{background:#f4f6ff}
+.kf-btn:disabled{border-color:var(--line);color:#aab3c5;cursor:not-allowed}
+.kf-btn.active{background:var(--ink);color:#fff}
+.kf-hint{font-size:12px;color:var(--mut)}
+.kf-panel{display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(26,32,48,.06)}
+.kf-panel.open{display:block;animation:kffade .18s ease}
+@keyframes kffade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.kf-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#eef4ff,#f4fbf6);border-bottom:1px solid var(--line)}
+.kf-ans{font-size:15px;font-weight:800;color:var(--ok)}
+.kf-meta{display:flex;flex-wrap:wrap;gap:4px}
+.kf-meta .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.kf-sec{padding:11px 14px;border-bottom:1px solid var(--line)}
+.kf-sec h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;font-family:inherit}
+.kf-sec p{font-size:14px;margin:0;line-height:1.55}
+.kf-sec.key{background:#f2f5ff}.kf-sec.key h4{color:#2b4ecc}
+.kf-sec.why{background:#f4fbf6}.kf-sec.why h4{color:var(--ok)}
+.kf-sec.traps{background:#fdf6f5}.kf-sec.traps h4{color:#b3261e}
+.kf-sec.traps ul{list-style:none;margin:0;padding:0}
+.kf-sec.traps li{font-size:13.5px;margin:5px 0;line-height:1.5}
+.kf-sec.traps .tcode{display:inline-block;background:#fff;border:1px solid #f0d4d1;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;color:#b3261e;margin-left:4px;white-space:nowrap}
+.kf-revise{padding:9px 14px;font-size:12.5px;color:var(--mut);background:#fafbfd;border-top:1px dashed var(--line)}
+/* ---- Concept button + modal ---- */
+.cx-btn{background:#1f5eff;border:none;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(31,94,255,.35);transition:.12s}
+.cx-btn:hover{background:#1a4fe0}
+.cx-backdrop{position:fixed;inset:0;background:rgba(16,22,38,.55);backdrop-filter:blur(2px);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:26px 14px;overflow-y:auto}
+.cx-backdrop.on{display:flex}
+.cx-modal{background:#fff;border-radius:18px;max-width:880px;width:100%;box-shadow:0 18px 60px rgba(10,16,34,.35);position:relative;animation:cxpop .16s ease;margin:auto}
+@keyframes cxpop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cx-close{position:absolute;top:12px;right:14px;background:#f1f3f9;border:none;border-radius:50%;width:34px;height:34px;font-size:18px;line-height:1;color:var(--ink);cursor:pointer;font-weight:700}
+.cx-close:hover{background:#e4e8f2}
+.cx-bodywrap{padding:26px 30px 22px}
+.cx-tpl{display:none}
+.cx-k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#1f5eff;font-weight:800;margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cx-ns{background:#eef4ff;border:1px solid #cddcff;color:#2b4ecc;border-radius:999px;padding:1px 10px;font-size:10.5px;letter-spacing:.06em;font-weight:700}
+.cx-t{font-size:23px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+.cx-s{font-size:14.5px;color:var(--mut);margin-bottom:16px}
+/* diagram primitives */
+.diag{margin:14px 0}
+.row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin:10px 0}
+.col{flex:1;min-width:240px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+.col h5{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.col.bad{background:#fdf4f3;border-color:#f0d4d1}.col.bad h5{color:#b3261e}
+.col.good{background:#f3fbf6;border-color:#cdeede}.col.good h5{color:#0c7a43}
+.fnode{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;background:#fff}
+.fnode .big{font-size:26px;line-height:1;margin-bottom:6px}
+.fnode b{display:block;font-size:13.5px}
+.fnode span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.fnode em{display:block;font-size:11.5px;font-style:normal;color:#2b4ecc;font-weight:700;margin-top:6px}
+.fnode.wall{border-color:#8a94a8;background:#eef0f5}
+.fnode.pref{border-color:#cddcff;background:#f7f9ff}
+.fnode.bad{border-color:#f0d4d1;background:#fdf4f3}
+.fnode.good{border-color:#cdeede;background:#f3fbf6}
+.fnode.desk{border-color:#2b4ecc;background:#f2f5ff}
+.farr{align-self:center;color:#8b96ad;font-size:20px;font-weight:800;padding:0 2px}
+.mini{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12.5px;background:#fff;align-self:center}
+.mini.good{border-color:#cdeede;background:#f3fbf6;color:#0c7a43;font-weight:700}
+.mini.bad{border-color:#f0d4d1;background:#fdf4f3;color:#b3261e;font-weight:700}
+.note{background:#f2f5ff;border:1px solid #d6def5;border-radius:12px;padding:11px 14px;font-size:13.5px;margin:12px 0;color:#23315e}
+.note b{color:#2b4ecc}
+.rulebar{margin-top:14px;background:linear-gradient(135deg,#123c1f,#0c7a43);color:#fff;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.grid2.small .cell{padding:9px 12px}
+.cell{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.cell b{display:block;font-size:13.5px;margin-bottom:3px}
+.cell span{display:block;font-size:12.5px;color:var(--mut)}
+.cell em{display:block;font-size:12px;font-style:normal;font-weight:700;color:#2b4ecc;margin-top:6px}
+.cell .big{font-size:24px;margin-bottom:4px}
+.cell.good{border-color:#cdeede;background:#f3fbf6}
+.cell.warn{border-color:#f0dfc2;background:#fdf9f0}
+.cell.bad{border-color:#f0d4d1;background:#fdf4f3}
+.cell.rail{border-color:#2b4ecc;background:#f2f5ff}
+.cell.food{border-color:#cdeede;background:#f3fbf6}
+.tape{display:flex;flex:1;border-radius:9px;overflow:hidden;border:1.5px solid var(--line);min-width:300px}
+.tape-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.tlab{font-size:12px;font-weight:800;color:var(--mut);width:110px}
+.seg{padding:9px 10px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.35}
+.seg em{display:block;font-style:normal;font-weight:500;font-size:10px;opacity:.85}
+.seg.sA{background:#dce8ff;color:#1d3f9e;flex:2.4}
+.seg.sB{background:#fff2cc;color:#7a5b00;flex:2.4}
+.seg.sC{background:#ffe1dd;color:#8a2a20;flex:1.4}
+.seg.sD{background:#ffe1dd;color:#8a2a20;flex:1.2}
+.bp{align-self:center;color:#1f5eff;font-size:12px;font-weight:800;white-space:nowrap}
+.lane{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lane h5{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.lane.bad{border-color:#f0d4d1;background:#fdf4f3}.lane.bad h5{color:#b3261e}
+.lane.good{border-color:#cdeede;background:#f3fbf6}.lane.good h5{color:#0c7a43}
+.lstep{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:600;background:#fff}
+.lstep.boom{border-color:#b3261e;background:#fbe3e1;color:#8a2a20;font-weight:800}
+.lstep.win{border-color:#0c7a43;background:#e2f5ea;color:#0c7a43;font-weight:800}
+.larr{color:#8b96ad;font-weight:800;font-size:14px}
+.gauge{border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;border:2px solid}
+.gauge.g{border-color:#0c7a43;background:#e2f5ea;color:#0c7a43}
+.alarm{border:2px solid #b3261e;background:#fbe3e1;color:#8a2a20;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;margin:10px 0}
+.tl{display:flex;gap:0;margin:10px 0;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.tlseg{flex:1;padding:9px 10px;text-align:center;font-size:12px;font-weight:700;background:#eef0f5;color:#3c465c}
+.tlseg.warn{background:#fff2cc;color:#7a5b00}
+.tlseg.bad{background:#ffe1dd;color:#8a2a20}
+.ladder{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.lstep.full{border:1px solid #cddcff;background:#f7f9ff;border-radius:9px;padding:8px 12px;font-size:12.5px}
+.lstep.full b{color:#2b4ecc}
+.pipe{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.pstep{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;background:#fff;text-align:center}
+.pstep.gate{border-color:#b26a00;background:#fdf6ea;color:#7a5200}
+.pstep.good{border-color:#cdeede;background:#f3fbf6;color:#0c7a43}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stack{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.lay{border:1.5px solid var(--line);border-left:5px solid #2b4ecc;border-radius:10px;padding:9px 13px;font-size:13px;background:#fbfcfe}
+.lay b{color:#2b4ecc}
+.pt{border:2px solid #b3261e;background:#fbe3e1;color:#8a2a20;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
+.rangebar{position:relative;height:34px;border-radius:9px;background:#eef0f5;overflow:hidden;margin:6px 0 2px}
+.rangebar .fill{position:absolute;left:0;top:0;bottom:0;width:95%;background:linear-gradient(90deg,#9fd8b4,#0c7a43)}
+.rangebar .mark{position:absolute;right:4px;top:6px;bottom:6px;left:95%;color:#0c7a43;font-size:11px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.ovl{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.ob{border:1.5px solid #f0d4d1;background:#fff;border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#8a2a20}
+.own .ob{border-color:#cdeede;color:#0c7a43}
+
+#results{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:22px;display:none}
+#results h2{font-size:20px;margin-bottom:6px}
+.band{font-size:15px;margin:8px 0}
+.band.mut{color:var(--mut)}
+.again{margin-top:14px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+footer{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center;padding:0 12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#EEF1F6;border:1px solid #E2E6EE;border-radius:4px;padding:0 .3em;color:#1a2030}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">CCAR-P Practice Mock · Set 01 · Items 15–28 of 70 · v1.1 Blueprint (Dec 7, 2026)</div>
+  <h1>Standalone Items 15–28</h1>
+  <div class="sub">Fourteen questions on the December 7, 2026 guide, each in its own company and industry, the way the real exam presents its 70 items · pick an answer to reveal it, then open Key Facts for the key fact, why it is right, and why the others are wrong</div>
+</header>
+
+<div class="scorebar">
+  <span><span id="prog">Answered 0 / 14</span> · <span id="score">Score 0</span></span>
+  <span class="load" id="loadinfo">loading…</span>
+</div>
+
+<!-- Q15 -->
+<div class="qcard" data-ans="2">
+  <div class="qnum">Question 15</div>
+  <div class="stem">Vantor Motors' platform team runs Claude Code in CI to regenerate the API reference for its dealer-integration platform on every pull request, and pushes the result to a documentation branch. Nobody is at a terminal when a pipeline runs. Last month a run installed a package and pushed a commit to the main branch. The security office now sets one rule: in CI, Claude may run only the commands on an approved list, and anything not on that list must be refused rather than waited on. Which configuration meets the rule?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Run headless in <code>acceptEdits</code> mode with the approved commands allowed, because file edits and filesystem commands then run without a prompt and everything else waits for a maintainer.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Run headless with <code>bypassPermissions</code> because the CI runner is an isolated container, and add deny rules for each command that the security office has explicitly forbidden.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Run headless with <code>--permission-mode dontAsk</code> and allow rules for the approved commands, so those run and any call that would need approval is denied.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Run headless in <code>auto</code> mode, because a classifier model reviews each action instead of a person and blocks the ones it judges unsafe, so no list is needed.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="15">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: C</span><span class="kf-meta"><span class="chip">D7 ★ 7.2 Agent SDK and Claude Code Configuration · new in v1.1</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>A permission mode sets the baseline and allow rules add to it. In <code>dontAsk</code>, only pre-approved tools run and anything that would prompt is denied: the mode for CI and scripts.</p></div><div class="kf-sec why"><h4>&#10003; Why C is right</h4><p><code>dontAsk</code> is the mode for locked-down CI: file reads and the tools you pre-approve run, and anything that would prompt is denied instead of waiting for a person. Allow rules name the approved commands, and the mode refuses the rest.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; File edits and commands such as `mv` and `cp` then run everywhere, not only on the approved list, and nobody is at a terminal to wait for. <span class="tcode">Breaks the stated rule · T9</span></li><li><b>B</b> &#8212; Deny rules block what is named. Everything else runs, and the rule is an allow list, not a deny list. <span class="tcode">Over-provisioning · T12</span></li><li><b>D</b> &#8212; A classifier&#x27;s judgment is not the office&#x27;s approved list. The rule says only listed commands may run. <span class="tcode">Leaves it to the model · T27</span></li></ul></div><div class="kf-revise">&#128205; Revise: the exam update video and CCAR-P Ep 16</div></div>
+</div>
+
+<!-- Q16 -->
+<div class="qcard" data-ans="0">
+  <div class="qnum">Question 16</div>
+  <div class="stem">Larchmont Health Network runs 34 hospitals. Its compliance office maintains one incident-disclosure review that every hospital's assistant must carry out step by step, in exactly the same order. The procedure is revised each quarter, and only after the central office signs off. Assistants are built three ways, on Claude Code, on the Agent SDK, and as a web app on the API, and each team keeps its own tools. The procedure should be written once, versioned in one place, and loaded only when a review is requested. Which pattern best fits these requirements?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>A Skills-based pattern with the procedure as a versioned Skill that each assistant loads on demand, so the steps stay fixed and centrally governed and are carried only when needed.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>A workflow with the review steps coded separately in each of the three applications and re-released together each quarter, because fixed steps are what a workflow is for.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>An agentic pattern in which each assistant plans its own review from the incident it receives, because the steps can then adapt to each hospital's reporting practice.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>An augmented-LLM pattern with the full procedure pasted into each application's system prompt, because one well-instructed call is the simplest design that can carry out the review.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="16">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: A</span><span class="kf-meta"><span class="chip">D1 · 1.3 Architectural Pattern Selection</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>For a fixed procedure that many applications must follow identically, package it once as a versioned Skill and load it on demand. An agent plans its own steps, and a prompt is a copy in every request.</p></div><div class="kf-sec why"><h4>&#10003; Why A is right</h4><p>A Skill is written once, versioned like code, and loaded on demand, so the steps are identical everywhere and no application carries them until a review is asked for. Workflows also have fixed steps, but coded three times they are three copies to keep in step.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; The steps are fixed, as a workflow wants, but three copies have to be changed in step every quarter. <span class="tcode">Copies drift · T32</span></li><li><b>C</b> &#8212; An agent plans its own route. The office asked for the same steps, in the same order, every time. <span class="tcode">Breaks the stated rule · T24</span></li><li><b>D</b> &#8212; The procedure would sit in every request of every application, and three prompts are three copies. <span class="tcode">Wrong tool for the job · T4</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 02, and CCDV-F Ep 08 for the Skills pattern</div></div>
+</div>
+
+<!-- Q17 -->
+<div class="qcard" data-ans="3">
+  <div class="qnum">Question 17</div>
+  <div class="stem">Harlowe Mutual Life has five internal assistants built by separate teams, for claims, policy service, billing, underwriting, and fraud review. All five need the same three systems: policy administration, claims, and a document store. Today each team writes and maintains its own integration, and the same access rules are enforced five different ways. Security wants one place to decide which system each assistant may reach, and the teams want new assistants to connect without a new integration every time. Which connection mechanism best meets these needs?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Keep direct API clients in all five teams but generate them from one shared library, because each team then keeps control of its own calls and no new protocol enters the estate.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Hand each request to a single internal systems agent that holds all the credentials and performs the lookups for the five assistants, because the credentials then sit in one place.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Give each assistant its own service account with full access to all three systems, because the assistants are internal and the firm's sign-in already covers who uses them.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Expose the three systems as MCP servers behind the firm's sign-in, so every assistant connects the same way and access to a system is granted or refused once, at the server.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="17">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: D</span><span class="kf-meta"><span class="chip">D3 · 3.6 Connection Mechanism Selection</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>When many assistants need the same systems and access must be decided in one place, expose the systems as MCP servers. Five hand-built clients enforce a rule five different ways.</p></div><div class="kf-sec why"><h4>&#10003; Why D is right</h4><p>MCP is a standard connection: build a server once and every assistant connects to it the same way. The server sits between the assistants and each system, so the rule about who may reach a system is enforced there, once, instead of in five clients.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; A shared library removes some duplicated code, but each client still enforces the rule on its own. <span class="tcode">Wrong scope · T9</span></li><li><b>B</b> &#8212; It puts a model in the path of every lookup to solve a connection problem, and the state of each request has to be handed off. <span class="tcode">Wrong tool for the job · T25</span></li><li><b>C</b> &#8212; The assistants need policy data or claims data, not all of it. Full access is more than the job needs. <span class="tcode">Over-provisioning · T12</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 07, and CCDV-F Ep 09 for how agents use MCP</div></div>
+</div>
+
+<!-- Q18 -->
+<div class="qcard" data-ans="1">
+  <div class="qnum">Question 18</div>
+  <div class="stem">Vespera Hotels is two months from launching a guest-facing concierge agent. It can write to the booking system to change or cancel reservations, and its input is free text from guests on the public website. It reads only the hotel's own content, and every change it proposes is shown to a person, who approves the exact change before it is written. Forecast peak traffic is one third of the firm's API rate limit. The model it runs on was assigned a retirement date that falls three weeks after launch. Which risk ranks highest by exposure?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Token and quota exhaustion, because a launch campaign can multiply the traffic many times over, and a request that is refused at the peak is a failed booking.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Dependency and supply-chain risk, because the retirement date is fixed and near, and requests to the retired model will fail unless the agent moves in time.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Attack surface, because the free text that guests type on the public website can carry injected instructions, and it reaches a tool that is able to change bookings.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Failure modes of the model, because an incorrect cancellation that is written during a launch-week rush is hard to reverse and highly visible to the guests.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="18">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: B</span><span class="kf-meta"><span class="chip">D5 · 5.3 Risk Assessment and Ranking</span><span class="chip">Decide</span><span class="chip">Difficulty H</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Rank risks by exposure after the guards that are already in place. A dated retirement with no mitigation outranks a risk that a human approval already contains.</p></div><div class="kf-sec why"><h4>&#10003; Why B is right</h4><p>Exposure is likelihood times impact after the guards the stem already describes. Retirement is dated and certain, retired models refuse every request, and nothing in the design reduces that risk. Injection and wrong writes are real, but each one passes through a person before anything is written, and the forecast leaves ample quota.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; The forecast puts the peak at one third of the limit. Quota has room, so this exposure is low. <span class="tcode">Ignores the guard · T24</span></li><li><b>C</b> &#8212; The injection path is real, but a person approves the exact change before it is written. <span class="tcode">Wrong constraint · T24</span></li><li><b>D</b> &#8212; A wrong write is possible, but the same approval stands between the model and the booking system. <span class="tcode">Ignores the guard · T24</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 12</div></div>
+</div>
+
+<!-- Q19 -->
+<div class="qcard" data-ans="2">
+  <div class="qnum">Question 19</div>
+  <div class="stem">Ardent Parcel receives about 1.8 million customer messages a month and classifies each into one of 40 request types before routing. The binding constraints are a p95 latency of 1.5 seconds a message, a cost of at most 0.3 units a message, and agreement with human routing of at least 97 percent on a golden set. Evaluated on that set, the frontier tier reaches 98.6 percent at 3.9 seconds and 1.9 units, the mid tier 97.9 percent at 1.6 seconds and 0.34 units, and the lightweight tier 97.4 percent at 0.6 seconds and 0.09 units. Which tier should Ardent choose, and why do the others fail?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>The frontier tier, because it has the highest agreement, and a gain in routing quality is worth more than the extra seconds and units it costs.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>The mid tier, because it comes closest to the frontier tier's agreement while staying within a few tenths of both the latency and the cost ceiling.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>The lightweight tier, because it is the only tier inside all three constraints, and its agreement of 97.4 percent clears the 97 percent floor.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>A split by message length, with the frontier tier for long messages and the mid tier for the rest, because tiered routing keeps quality where messages are hard.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="19">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: C</span><span class="kf-meta"><span class="chip">D2 · 2.1 Model Tier Selection</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>A tier qualifies only if it is inside every binding constraint. Choose the one that is, and say of each other which constraint it misses.</p></div><div class="kf-sec why"><h4>&#10003; Why C is right</h4><p>A binding constraint has to be met, not nearly met. Only the lightweight tier is inside the latency and the cost ceiling, and its agreement is above the floor. The frontier and mid tiers each miss at least one ceiling, and a split by length still sends a share of messages to tiers that miss them.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; It misses both ceilings, 3.9 seconds and 1.9 units, and a binding constraint cannot be traded away. <span class="tcode">Wrong constraint · T24</span></li><li><b>B</b> &#8212; It is over on both, 1.6 seconds against 1.5 and 0.34 units against 0.3. Near is not inside. <span class="tcode">Breaks the stated rule · T24</span></li><li><b>D</b> &#8212; Length is not the sign of a hard message, and the split still uses two tiers that are over the ceilings. <span class="tcode">Over-engineering · T2</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 04</div></div>
+</div>
+
+<!-- Q20 -->
+<div class="qcard" data-ans="0">
+  <div class="qnum">Question 20</div>
+  <div class="stem">Timberline Home &amp; Build's support assistant answers questions about 900 help-center articles on installs, returns, and warranties. Today the full text of all 900 articles, about 180,000 tokens, sits in the system prompt of every request. Seventy percent of conversations touch a single article. Customers wait on a live chat line, cost is driven by the fixed prompt, and answer quality is already at its target. Which change best fits the workload?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Load an index of titles and one-line summaries, and give the assistant a lookup tool that fetches the full text of an article only when the conversation actually reaches that article.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Keep the full text in each request and move to a cheaper model tier, because the same context on a cheaper tier costs less and changes nothing the model sees.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Replace the 900 articles with one long summary document kept in the prompt, because a summary of the whole help center is smaller and still covers each topic.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Raise the context window and load the articles once at the start of each conversation instead of on each request, because the articles then stop being re-sent.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="20">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: A</span><span class="kf-meta"><span class="chip">D3 · 3.7 Progressive Discovery vs. Monolithic Context Loading</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>When most conversations need a small slice of a large body, load an index and fetch the rest on demand. Carrying the whole body in every request costs and slows every turn.</p></div><div class="kf-sec why"><h4>&#10003; Why A is right</h4><p>Good context engineering finds the smallest set of high-signal tokens for the step. An index is small, and the full article is fetched only for the conversations that reach it, so most turns carry far less, answer sooner, and cost less.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; The model still reads 180,000 tokens on every turn, so the wait stays, and quality may drop on the cheaper tier. <span class="tcode">Turns a dial · T3</span></li><li><b>C</b> &#8212; Steps, part numbers, and warranty periods are the answer. A summary loses the details people ask for. <span class="tcode">Lossy summary · T21</span></li><li><b>D</b> &#8212; Each request carries the conversation again on the API, and no setting raises a model&#x27;s context window. <span class="tcode">Phantom feature · T5</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 08</div></div>
+</div>
+
+<!-- Q21 -->
+<div class="qcard mr" data-ans="0,4">
+  <div class="qnum">Question 21 · Select TWO</div>
+  <div class="stem">Briar &amp; Co. LLP is adopting a Claude-based assistant that summarizes lease amendments for its real-estate group. The draft architecture decision record says the group will rely on the model to always produce a faithful summary, names no alternative that was considered, and closes with the line that no residual risk remains. The reviewing partner has returned it with a request to correct it before sign-off. Which TWO revisions should the architect make? (Select TWO.)</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>State the trade-off the decision accepts, and name the risk that remains: faster first-pass review in exchange for a measured error rate that associates must still check.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Shorten the record to the decision and its timeline, because the partners read many records and each one should fit on a page.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Replace the pilot's error-rate figure with the vendor's published benchmark, because a benchmark from the vendor is a more neutral measure than the firm's own test.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Add a step in which the assistant reviews each summary it produced and confirms that the summary is faithful, because a second pass by the same model raises confidence.</button>
+  <button class="opt" data-j="4"><span class="L">E.</span>Replace the claim that the model will always produce a faithful summary with the accuracy measured in the pilot and the conditions under which it was measured.</button>
+  <button class="check" disabled>Check answer</button>
+  <div class="kfrow"><button class="cx-btn" data-q="21">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="verdict"></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answers: A + E</span><span class="kf-meta"><span class="chip">D6 · 6.2 Architecture Decision Records</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>An architecture decision record makes the trade-off and the risk that remains explicit, and it does not overstate what the model will do. Measured accuracy and its conditions replace a promise.</p></div><div class="kf-sec why"><h4>&#10003; Why A and E are right</h4><p>A decision record is there to make a decision checkable. It says what was traded and what risk is still accepted, and it claims no more certainty about model behavior than the evidence gives. The two faults the partner named are a claim of always, and a claim of no residual risk.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; A shorter record that drops the context hides the trade-off the record exists to show. <span class="tcode">Hides the trade-off · T9</span></li><li><b>C</b> &#8212; A vendor benchmark is a proxy for this group&#x27;s leases. The pilot measured the real work. <span class="tcode">Unreliable proxy · T8</span></li><li><b>D</b> &#8212; The same model that wrote the summary is asked to vouch for it. That is not a review. <span class="tcode">Self-review · T17</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 14 and Ep 15</div></div>
+</div>
+
+<!-- Q22 -->
+<div class="qcard" data-ans="3">
+  <div class="qnum">Question 22</div>
+  <div class="stem">Ostrander &amp; Kane, an audit and advisory firm, has an assistant that answers staff questions from the firm's 400-page audit methodology handbook. Its evaluation suite measures whether each answer's final conclusion matches a labelled answer, which it does 94 percent of the time, along with p95 latency and the cost of an answer. After release, the assistant was found citing methodology clauses that had been repealed two years earlier; the cited text appears nowhere in the current handbook. Which missing metric would most directly have detected this failure before release?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>A safety metric that flags hostile or inappropriate language, because the suite graded only the conclusion and not the wording or the tone of an answer.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>A larger golden set for the existing conclusion metric, because more labelled questions would have raised the 94 percent figure before release.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>A latency metric on the retrieval step, because a slow lookup is the usual reason an assistant answers from memory instead of from the source.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>A groundedness metric that checks each cited clause against the current handbook and fails the answer when the cited text is not there to support it.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="22">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: D</span><span class="kf-meta"><span class="chip">D4 · 4.1 Evaluation Coverage Gaps</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>When an evaluation measures accuracy but not groundedness, it cannot see an answer that cites text the source does not hold. Add the dimension the failure lives in.</p></div><div class="kf-sec why"><h4>&#10003; Why D is right</h4><p>The suite measured whether the conclusion was right, not whether the claims were supported by the source. The failure was an unsupported citation, so the missing dimension is groundedness: citation accuracy against the current document. A dimension the failure never touched could not have caught it.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; The failure was an unsupported citation, not tone. A safety score stays flat through this failure. <span class="tcode">Wrong tool for the job · T25</span></li><li><b>B</b> &#8212; The conclusion metric was already passing. More questions would not measure the citation at all. <span class="tcode">Right fix, wrong problem · T4</span></li><li><b>C</b> &#8212; Latency was already measured, and nothing in the failure points to a slow lookup. <span class="tcode">Wrong layer · T7</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 09</div></div>
+</div>
+
+<!-- Q23 -->
+<div class="qcard" data-ans="1">
+  <div class="qnum">Question 23</div>
+  <div class="stem">Calder Rail's depot assistant answers engineers' questions from 12,000 pages of maintenance manuals. Retrieval returns the top three passages and takes 0.3 seconds, and answer correctness on the evaluation set is 92 percent against a floor of 90 percent. The p95 response time is 9 seconds against a service objective of 4 seconds. Traces show that the answer step, run at high effort, reads the three passages and then thinks for 7 seconds before replying. Which change most directly relieves the binding constraint at least cost to the other?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Raise the number of retrieved passages from three to six, because more source material lets the model answer with less reasoning and so shortens the step.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Lower the effort of the answer step from high to low, because effort is what trades thinking time against quality, and correctness has headroom above the floor.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Move the answer step to the frontier tier, because a stronger model reaches the same correctness with fewer reasoning tokens and so replies sooner.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Send the engineers' questions to a batch job that runs in ten minute rounds, because work done in batches is cheaper than work done live and the objective is about cost.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="23">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: B</span><span class="kf-meta"><span class="chip">D3 · 3.3 Relieving the Binding Performance Constraint</span><span class="chip">Diagnose</span><span class="chip">Difficulty H</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Name the binding constraint first, then relieve it where the time goes. When high effort is the cost, lower the effort and check that quality holds above the floor.</p></div><div class="kf-sec why"><h4>&#10003; Why B is right</h4><p>The binding constraint is latency, and the trace names where the time goes: thinking at high effort. Effort is the control for exactly that trade. Lowering it takes nothing from retrieval and spends only the quality headroom the evaluation set shows.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Retrieval was never the problem, and six passages give the model more to read before it answers. <span class="tcode">Right fix, wrong problem · T4</span></li><li><b>C</b> &#8212; A stronger tier is not a faster tier. The step gets dearer, and nothing shows it gets shorter. <span class="tcode">Bigger hammer · T3</span></li><li><b>D</b> &#8212; Engineers wait on the depot floor for the answer. The objective is about time, not cost. <span class="tcode">Latency mismatch · T18</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 08 and Ep 11</div></div>
+</div>
+
+<!-- Q24 -->
+<div class="qcard mr" data-ans="1,2">
+  <div class="qnum">Question 24 · Select TWO</div>
+  <div class="stem">At Quandary Analytics, a business-reporting SaaS provider, engineers now produce about 40 percent of their pull requests with Claude Code. A proposal to speed up delivery suggests letting the coding agent merge its own pull requests once CI passes, and having a second agent session write the review on each change, so that an engineer no longer reviews. Engineering leadership wants to keep human ownership of what ships. Which TWO controls preserve that ownership? (Select TWO.)</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Let the agent merge its own pull requests once the test suite passes, because a green build is objective evidence that the change is safe to ship.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Require an engineer other than the one who prompted the agent to approve every pull request before merge, with branch protection enforcing the rule.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Label every pull request with the code the agent produced and the engineer who accepted it, so the audit trail shows what was written and who approved it.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Have a second agent session review each change and post its findings, because a reviewer that does not get tired is a more reliable check than a busy engineer.</button>
+  <button class="opt" data-j="4"><span class="L">E.</span>Measure engineers by the number of agent-assisted pull requests they merge each week, because a velocity target keeps review queues short and ownership clear.</button>
+  <button class="check" disabled>Check answer</button>
+  <div class="kfrow"><button class="cx-btn" data-q="24">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="verdict"></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answers: B + C</span><span class="kf-meta"><span class="chip">D7 ★ 7.3 Accountability for AI-Generated Code · new in v1.1</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Human ownership of AI-generated code means a named person approves each change and the record shows what the agent wrote and who accepted it. A passing build is not an owner.</p></div><div class="kf-sec why"><h4>&#10003; Why B and C are right</h4><p>Ownership stays with a named person. Someone is accountable for approving each change, and the record shows which changes were agent-produced and who accepted them. A green build, a second session of the same model, and a merge count each move the decision away from a person.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; A passing build says the tests passed. It does not say a person read the change and answers for it. <span class="tcode">Passes the buck · T33</span></li><li><b>D</b> &#8212; A second session of the same model judging its own family&#x27;s output is a self-review, not an owner. <span class="tcode">Self-review · T17</span></li><li><b>E</b> &#8212; Paying by merges rewards skipping review, which is the opposite of ownership. <span class="tcode">Speed over review · T33</span></li></ul></div><div class="kf-revise">&#128205; Revise: the exam update video and CCAR-P Ep 16</div></div>
+</div>
+
+<!-- Q25 -->
+<div class="qcard" data-ans="0">
+  <div class="qnum">Question 25</div>
+  <div class="stem">Pemberton Foods runs a trade-promotion assistant under a fixed monthly cost ceiling and a two-second response service level that it may not break. Four changes are proposed, each tried for four weeks. Faster promotion approvals saved 620 staff hours a month, inside both limits. A vendor forecast projects the largest revenue lift for a new demand feature, which needs 40 percent more spend than the ceiling and has not been tested. A summary upgrade raised accuracy from 91 to 94 percent at 30 percent more cost and 2.6 seconds. A cheaper model cut cost 15 percent with no measured change in outcomes. Which option should the architect choose?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>The faster promotion approvals, because they give the largest measured business outcome among the options that stay inside the cost ceiling and the service level.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>The demand feature, because its projected revenue lift is the largest number on the table, and revenue should outrank the hours that were saved.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>The summary upgrade, because a three-point accuracy gain improves each downstream use, and quality gains like this compound over time.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>The cheaper model, because it is the only option that lowers solution cost, and solution cost is one of the value pillars that the decision weighs.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="25">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: A</span><span class="kf-meta"><span class="chip">D1 · 1.5 Value-Based Architectural Decisions</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Under a cost ceiling and a service level, pick the largest outcome that was measured, not projected, and that fits under both. A bigger number that breaks a ceiling is not on the table.</p></div><div class="kf-sec why"><h4>&#10003; Why A is right</h4><p>The rule is the largest measured outcome that fits under every ceiling. Only the approval speed-up is measured and inside both limits. The demand feature is a forecast that breaks the cost ceiling, the upgrade breaks both, and the cheaper model changes no outcome.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; A vendor forecast is a projection, not a measured outcome, and the feature breaks the cost ceiling. <span class="tcode">Guess, not a measurement · T8</span></li><li><b>C</b> &#8212; It is over on cost and over on time, 2.6 seconds against a two-second service level. <span class="tcode">Breaks the stated rule · T24</span></li><li><b>D</b> &#8212; It saves cost and changes no outcome, so it delivers the least business value of the four. <span class="tcode">Ignores the outcome · T24</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 03</div></div>
+</div>
+
+<!-- Q26 -->
+<div class="qcard" data-ans="3">
+  <div class="qnum">Question 26</div>
+  <div class="stem">Ridgeline Construction Group's accounts-payable assistant assigns each subcontractor invoice line to one of 60 cost codes. The instruction text is precise and the output format is reliable. The problem is consistency: the same kind of line, such as crane hire on a site, is coded differently on different days, and the lines coded wrongly are near-identical to lines coded correctly. Requests run in the millions, and the cost of a request matters. Which change most directly addresses the failure without unnecessary token cost?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Turn on extended thinking for each request, because reasoning before it answers lets the model weigh each invoice line carefully against the whole chart of accounts.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Request a strict structured output with the cost codes as an enum, because a schema removes any answer that is not one of the sixty valid codes.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Rewrite the instructions in firmer terms that stress how important consistent coding is, because the model responds to emphasis when a rule is said to matter.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Add three to five worked examples of the lines that are coded inconsistently, each with its correct cost code, because well-chosen examples improve consistency.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="26">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: D</span><span class="kf-meta"><span class="chip">D2 · 2.3 Prompting Technique Selection</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>When judgments wander between similar cases and the format is fine, add a few worked examples. Save thinking for tasks that are genuinely hard, and schemas for output that will not parse.</p></div><div class="kf-sec why"><h4>&#10003; Why D is right</h4><p>The failure is inconsistent judgment between near-identical cases, and that is what few-shot examples are for: a few well-crafted examples improve accuracy and consistency at a small, fixed token cost. Thinking on every request, a schema for a format that already works, and firmer wording each miss that.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Extended thinking runs at the start of every turn, hard or not, so it costs tokens on each request. <span class="tcode">Bigger hammer · T3</span></li><li><b>B</b> &#8212; The format already works. A schema fixes the shape of an answer, not which code is chosen. <span class="tcode">Right fix, wrong problem · T4</span></li><li><b>C</b> &#8212; Firmer words are still a request to the model, and the instructions were already precise. <span class="tcode">Leaves it to the model · T1</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 04 and Ep 05</div></div>
+</div>
+
+<!-- Q27 -->
+<div class="qcard" data-ans="1">
+  <div class="qnum">Question 27</div>
+  <div class="stem">Thackray Mining's site assistant answers engineers' questions about safety procedures from the firm's procedure system through one lookup tool. Engineers report confident answers about equipment load limits that appear in no current procedure. In the traces, the lookup tool times out on about 18 percent of requests; the integration code returns an empty string as the tool result, and the assistant then answers without any procedure text. When the lookup works, it returns the right procedure and the answers are correct. What is the root cause and the corrective action?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Retrieval failure, so widen the search so that more of the procedure system is covered, because the right procedure is in the corpus and is simply not being found.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>A tool error handed to the model as an empty success, so return the timeout as a tool result flagged as an error, and the assistant says so or tries again.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Hallucination, so add a firm instruction that the assistant must answer only from the procedure text it was given, because the model invented limits that no procedure contains.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Model mismatch, so move the assistant to a more capable model tier, because a stronger model is less likely to invent a load limit when it has no source to quote.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="27">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: B</span><span class="kf-meta"><span class="chip">D4 · 4.5 Root-Cause Isolation from Logs and Traces</span><span class="chip">Diagnose</span><span class="chip">Difficulty H</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Read the trace for the layer that failed. A failed tool must reach the model as an error, never as an empty success, and only then can the model say the lookup failed.</p></div><div class="kf-sec why"><h4>&#10003; Why B is right</h4><p>The trace names the layer: the tool failed, and the code around the model passed the failure on as an empty string, which the model read as a successful lookup with no result. A failed tool should reach the model as a tool result flagged as an error, so it can say the lookup failed or try again.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; When the lookup works, the right procedure comes back. Nothing is missing from the search. <span class="tcode">Right fix, wrong problem · T4</span></li><li><b>C</b> &#8212; The model reasoned from what it was handed. The fault is in what the code handed it. <span class="tcode">Wrong layer · T7</span></li><li><b>D</b> &#8212; A stronger model still answers from an empty string. The cause is not the model&#x27;s capability. <span class="tcode">Bigger hammer · T3</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 10</div></div>
+</div>
+
+<!-- Q28 -->
+<div class="qcard mr" data-ans="0,2">
+  <div class="qnum">Question 28 · Select TWO</div>
+  <div class="stem">Marbury Property Group proposes a question-answering assistant for residents of its 300 residential buildings. The requirements are to scale to 200 requests a minute at the Monday-morning peak, to keep one building's documents from reaching another building's residents, to answer in a fixed JSON shape, and to run a nightly evaluation on a labelled set. In the design, one shared index holds all buildings' leases, the resident's building is named in the user message, and the system prompt instructs Claude to answer only from that building's documents. All requests use one API organization whose rate limit is 120 requests a minute. Which TWO components fail first under the stated conditions? (Select TWO.)</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>The retrieval step, because it filters nothing by building before documents reach the model, so a line of user text can steer the answer to another building's lease.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>The JSON output schema, because a fixed shape cannot hold answers whose length differs from building to building or from one resident's question to the next.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>The shared API organization, because its limit of 120 requests a minute is below the 200 a minute that the Monday peak requires.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>The nightly evaluation job, because a job that runs once a day is too slow to catch a failure that appears during the Monday peak.</button>
+  <button class="opt" data-j="4"><span class="L">E.</span>The document index's storage, because the leases of 300 buildings will outgrow the capacity of a single shared index before the end of its first year.</button>
+  <button class="check" disabled>Check answer</button>
+  <div class="kfrow"><button class="cx-btn" data-q="28">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="verdict"></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answers: A + C</span><span class="kf-meta"><span class="chip">D1 · 1.2 End-to-End Architecture Evaluation</span><span class="chip">Diagnose</span><span class="chip">Difficulty H</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Test each component against the requirement it owns. Isolation enforced by a prompt is not isolation, and an organization's rate limit is shared by every request that uses it.</p></div><div class="kf-sec why"><h4>&#10003; Why A and C are right</h4><p>Two requirements fail first. Access control: the retrieval step applies no building filter, so isolation rests on an instruction, and user text can override an instruction. Scalability: the rate limit belongs to the whole organization, and the peak asks for more than it holds. The schema, the nightly evaluation and the storage each meet what the stem asks of them.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; A JSON schema fixes the shape of an answer, and the stem asks for nothing more of it. <span class="tcode">Blames a part that works · T4</span></li><li><b>D</b> &#8212; A nightly evaluation is what the requirement asked for. It was never meant to run at the peak. <span class="tcode">Wrong timing · T13</span></li><li><b>E</b> &#8212; The stem gives no capacity figure, so nothing shows the index will outgrow anything. <span class="tcode">Blames a part that works · T4</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCAR-P Ep 01</div></div>
+</div>
+
+<div class="cx-backdrop" id="cxBk">
+ <div class="cx-modal" role="dialog" aria-modal="true" aria-label="Concept explainer">
+  <button class="cx-close" id="cxCloseBtn" aria-label="Close">&times;</button>
+  <div class="cx-bodywrap" id="cxBody"></div>
+ </div>
+</div>
+
+<div id="results">
+  <h2 id="rline"></h2>
+  <div class="band" id="rband"></div>
+  <div class="band mut">Multiple-response items are scored all-or-nothing: exactly two answers, as the item states.</div><div class="band mut">Real exam: 70 items, 120 minutes (about 1 min 43 s each), 720 of 1,000 to pass. 10 of the 70 are unscored and unmarked.</div>
+  <button class="again" onclick="location.reload()">Reset quiz</button>
+</div>
+
+<footer>PeaceOfCode · Claude Certified Architect Professional course · Unofficial practice questions — not affiliated with Anthropic</footer>
+
+<div class="cx-tpl" id="cxT15">
+<div class="cx-k">Question 15 · 7.2 Agent SDK and Claude Code Configuration <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The courier counter with a rate board</div>
+<div class="cx-s">the clerk at the counter handles only the services written on the board. Anything else is not held for the manager to approve, it is refused across the counter on the spot.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Breaks the stated rule · Over-provisioning · Leaves it to the model</span><em>T9 · T12 · T27</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: A permission mode sets the baseline and allow rules add to it. In <code>dontAsk</code>, only pre-approved tools run and anything that would prompt is denied: the mode for CI and scripts.</div>
+</div>
+<div class="cx-tpl" id="cxT16">
+<div class="cx-k">Question 16 · 1.3 Architectural Pattern Selection <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The office circular</div>
+<div class="cx-s">one circular goes out from head office with a number and a date, and every branch keeps the same circular and takes it out only when that case comes up. Nobody writes the circular again in his own register.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Copies drift · Breaks the stated rule · Wrong tool for the job</span><em>T32 · T24 · T4</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: For a fixed procedure that many applications must follow identically, package it once as a versioned Skill and load it on demand. An agent plans its own steps, and a prompt is a copy in every request.</div>
+</div>
+<div class="cx-tpl" id="cxT17">
+<div class="cx-k">Question 17 · 3.6 Connection Mechanism Selection <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The housing society with one security cabin</div>
+<div class="cx-s">every visitor, whichever flat they are going to, stops at the same cabin. The cabin is the one place where entry is allowed or refused, and every flat is reached the same way.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Wrong scope · Wrong tool for the job · Over-provisioning</span><em>T9 · T25 · T12</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: When many assistants need the same systems and access must be decided in one place, expose the systems as MCP servers. Five hand-built clients enforce a rule five different ways.</div>
+</div>
+<div class="cx-tpl" id="cxT18">
+<div class="cx-k">Question 18 · 5.3 Risk Assessment and Ranking <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The notice to vacate</div>
+<div class="cx-s">your landlord has already handed you a notice with a date on it, three weeks away. Your neighbour also warns that guests may get noisy this month, but the society keeps a guard at the gate for noise. You sort the notice first, because it is dated and nothing stands between you and the street.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Ignores the guard · Wrong constraint</span><em>T24 · T24 · T24</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Rank risks by exposure after the guards that are already in place. A dated retirement with no mitigation outranks a risk that a human approval already contains.</div>
+</div>
+<div class="cx-tpl" id="cxT19">
+<div class="cx-k">Question 19 · 2.1 Model Tier Selection <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The thali within budget</div>
+<div class="cx-s">you have two hundred rupees and twenty minutes, and you want a full meal. The thali that costs three fifty tastes best, and the one that costs one ninety takes forty minutes. You order the one that fits both, even if the dal is a little plainer.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Wrong constraint · Breaks the stated rule · Over-engineering</span><em>T24 · T24 · T2</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: A tier qualifies only if it is inside every binding constraint. Choose the one that is, and say of each other which constraint it misses.</div>
+</div>
+<div class="cx-tpl" id="cxT20">
+<div class="cx-k">Question 20 · 3.7 Progressive Discovery vs. Monolithic Context Loading <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The cook book index</div>
+<div class="cx-s">you do not read the whole cook book to make one dal. You open the index, find the page for dal, and read that one page. The rest of the book stays on the shelf until you need it.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Turns a dial · Lossy summary · Phantom feature</span><em>T3 · T21 · T5</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: When most conversations need a small slice of a large body, load an index and fetch the rest on demand. Carrying the whole body in every request costs and slows every turn.</div>
+</div>
+<div class="cx-tpl" id="cxT21">
+<div class="cx-k">Question 21 · 6.2 Architecture Decision Records <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The note for a new flatmate</div>
+<div class="cx-s">before you go home for a month, you leave a note about the gas connection, what you chose against, and what may still go wrong with the geyser. You do not write that everything will be perfect.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Hides the trade-off · Unreliable proxy · Self-review</span><em>T9 · T8 · T17</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: An architecture decision record makes the trade-off and the risk that remains explicit, and it does not overstate what the model will do. Measured accuracy and its conditions replace a promise.</div>
+</div>
+<div class="cx-tpl" id="cxT22">
+<div class="cx-k">Question 22 · 4.1 Evaluation Coverage Gaps <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The marks sheet with one subject</div>
+<div class="cx-s">the school enters marks only for maths, and nobody enters the marks for English. When the child fails in English, the sheet could never have shown it, however many maths tests are added.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Wrong tool for the job · Right fix, wrong problem · Wrong layer</span><em>T25 · T4 · T7</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: When an evaluation measures accuracy but not groundedness, it cannot see an answer that cites text the source does not hold. Add the dimension the failure lives in.</div>
+</div>
+<div class="cx-tpl" id="cxT23">
+<div class="cx-k">Question 23 · 3.3 Relieving the Binding Performance Constraint <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The chai stall at nine in the morning</div>
+<div class="cx-s">the queue is out to the road, the kettle takes half a minute, and the stall owner spends five minutes decorating every glass. You cut the decorating first, because that is where the time goes, and the tea stays the same.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Right fix, wrong problem · Bigger hammer · Latency mismatch</span><em>T4 · T3 · T18</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Name the binding constraint first, then relieve it where the time goes. When high effort is the cost, lower the effort and check that quality holds above the floor.</div>
+</div>
+<div class="cx-tpl" id="cxT24">
+<div class="cx-k">Question 24 · 7.3 Accountability for AI-Generated Code <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The bill with a signature</div>
+<div class="cx-s">at the shop, a bill above ten thousand rupees needs the owner's signature, and the bill book says who made the bill and who signed it. The machine that prints the bill does not sign it.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Passes the buck · Self-review · Speed over review</span><em>T33 · T17 · T33</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Human ownership of AI-generated code means a named person approves each change and the record shows what the agent wrote and who accepted it. A passing build is not an owner.</div>
+</div>
+<div class="cx-tpl" id="cxT25">
+<div class="cx-k">Question 25 · 1.5 Value-Based Architectural Decisions <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The monthly grocery budget</div>
+<div class="cx-s">a fixed amount for the month, and dinner has to be on the table by eight. The gadget that saves the most time and still fits the budget and the hour is the one you buy, not the one with the biggest advertisement.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Guess, not a measurement · Breaks the stated rule · Ignores the outcome</span><em>T8 · T24 · T24</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Under a cost ceiling and a service level, pick the largest outcome that was measured, not projected, and that fits under both. A bigger number that breaks a ceiling is not on the table.</div>
+</div>
+<div class="cx-tpl" id="cxT26">
+<div class="cx-k">Question 26 · 2.3 Prompting Technique Selection <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The new clerk with three marked files</div>
+<div class="cx-s">the head clerk does not shout be careful at him. She puts three already-marked invoice files on his desk, each with the right code written on top, and says, like this.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Bigger hammer · Right fix, wrong problem · Leaves it to the model</span><em>T3 · T4 · T1</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: When judgments wander between similar cases and the format is fine, add a few worked examples. Save thinking for tasks that are genuinely hard, and schemas for output that will not parse.</div>
+</div>
+<div class="cx-tpl" id="cxT27">
+<div class="cx-k">Question 27 · 4.5 Root-Cause Isolation from Logs and Traces <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The dead phone at the enquiry counter</div>
+<div class="cx-s">you ask the clerk for a train time, his line to the control office is dead, and he does not say the line is dead. He looks at a blank register and tells you a time with full confidence. The fault is the dead phone, shown to him as a blank register.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Right fix, wrong problem · Wrong layer · Bigger hammer</span><em>T4 · T7 · T3</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Read the trace for the layer that failed. A failed tool must reach the model as an error, never as an empty success, and only then can the model say the lookup failed.</div>
+</div>
+<div class="cx-tpl" id="cxT28">
+<div class="cx-k">Question 28 · 1.2 End-to-End Architecture Evaluation <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The society gate with one notice</div>
+<div class="cx-s">a notice at the gate asks residents to take parcels only from their own pigeonhole. No pigeonhole has a lock, and anyone can read any name on any parcel. The notice is the whole of the security.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Blames a part that works · Wrong timing</span><em>T4 · T13 · T4</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Test each component against the requirement it owns. Isolation enforced by a prompt is not isolation, and an organization's rate limit is shared by every request that uses it.</div>
+</div>
+
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.qcard'));
+var total=cards.length,answered=0,correct=0;
+document.getElementById('loadinfo').textContent=total+' / 14 questions loaded';
+var bk=document.getElementById('cxBk');
+function cxCls(){bk.classList.remove('on');document.getElementById('cxBody').innerHTML='';}
+document.getElementById('cxCloseBtn').addEventListener('click',cxCls);
+bk.addEventListener('click',function(e){if(e.target===bk)cxCls();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cxCls();});
+[].forEach.call(document.querySelectorAll('.cx-btn'),function(b){
+ b.addEventListener('click',function(){
+  var t=document.getElementById('cxT'+b.getAttribute('data-q'));
+  if(!t)return;
+  document.getElementById('cxBody').innerHTML=t.innerHTML;
+  bk.classList.add('on');
+ });
+});
+[].forEach.call(document.querySelectorAll('.kf-btn'),function(b){
+ b.addEventListener('click',function(){
+  var p=b.closest('.qcard').querySelector('.kf-panel');
+  p.classList.toggle('open');var on=p.classList.contains('open');
+  b.classList.toggle('active',on);
+  b.textContent=on?'Hide Key Facts':'Key Facts';
+ });
+});
+document.getElementById('prog').textContent='Answered 0 / '+total;
+function bar(){document.getElementById('prog').textContent='Answered '+answered+' / '+total;document.getElementById('score').textContent='Score '+correct}
+function fin(){if(answered===total){var r=document.getElementById('results');r.style.display='block';document.getElementById('rline').textContent='You scored '+correct+' / '+total;
+var b;if(correct>=12)b='Exam-ready on these items — you are thinking like a production owner.';else if(correct>=9)b='Close — replay your misses and name the trap that caught you.';else b='Revise the episodes listed in the walkthrough, rest a day, then rerun these items cold.';
+document.getElementById('rband').textContent=b;r.scrollIntoView({behavior:'smooth'})}}
+cards.forEach(function(c){
+var ans=c.getAttribute('data-ans').split(',').map(Number);
+var opts=[].slice.call(c.querySelectorAll('.opt'));
+var isMR=c.classList.contains('mr');
+if(!isMR){
+ opts.forEach(function(b){b.addEventListener('click',function(){
+  if(c.getAttribute('data-done'))return;c.setAttribute('data-done','1');answered++;var kb=c.querySelector('.kf-btn');if(kb)kb.disabled=false;
+  var j=+b.getAttribute('data-j');
+  opts.forEach(function(x){x.disabled=true;var k=+x.getAttribute('data-j');if(ans.indexOf(k)>-1)x.classList.add('right')});
+  if(ans.indexOf(j)>-1){correct++;b.classList.add('right')}else{b.classList.add('wrong')}
+  bar();fin();
+ })});
+}else{
+ var chk=c.querySelector('.check'),v=c.querySelector('.verdict'),sel=[];
+ opts.forEach(function(b){b.addEventListener('click',function(){
+  if(c.getAttribute('data-done'))return;
+  var j=+b.getAttribute('data-j'),ix=sel.indexOf(j);
+  if(ix>-1){sel.splice(ix,1);b.classList.remove('picked')}
+  else if(sel.length<2){sel.push(j);b.classList.add('picked')}
+  chk.disabled=(sel.length!==2);
+ })});
+ chk.addEventListener('click',function(){
+  if(c.getAttribute('data-done')||sel.length!==2)return;c.setAttribute('data-done','1');answered++;var kb=c.querySelector('.kf-btn');if(kb)kb.disabled=false;
+  var win=ans.every(function(a){return sel.indexOf(a)>-1});
+  opts.forEach(function(x){x.disabled=true;var k=+x.getAttribute('data-j');
+   if(ans.indexOf(k)>-1)x.classList.add('right');else if(sel.indexOf(k)>-1)x.classList.add('wrong');
+   x.classList.remove('picked')});
+  if(win){correct++;v.textContent='Correct — both selected answers match.';v.className='verdict ok'}
+  else{v.textContent='Not quite — the correct pair is highlighted in green.';v.className='verdict no'}
+  bar();fin();
+ });
+}
+});
+})();
+</script>
+</body>
+</html>
